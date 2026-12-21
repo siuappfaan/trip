@@ -1,4 +1,4 @@
-WAYFARE v1.2.0
+WAYFARE v1.2.1
 ==============
 
 PACKAGE CONTENTS
@@ -29,10 +29,11 @@ LOCATION SEARCH
 
 MAP
 - MapLibre GL JS is loaded from a CDN.
-- The basemap uses OpenFreeMap's Positron light style and Dark style, with OpenStreetMap data attribution displayed on the map.
+- The basemap defaults to OpenFreeMap's light Positron style to avoid a dark map obscuring details. Dark style remains an explicit preference. The app uses a warm cream / ivory base with eucalyptus, olive, terracotta and warm-navy accents.
 - OpenFreeMap's public hosted styles are free to use without an API key, but the public service does not provide a service-level agreement. Map tiles and search require an internet connection; saved itinerary data remains available offline.
-- Itinerary route connectors are straight-line visual guides, grouped separately by day. The displayed distance is an approximate great-circle distance, not a road, walking or public-transport route or ETA.
-- Map pins use day colours and stop numbers. Nearby points are clustered at lower zoom levels. Selecting a map-list row centres the map and opens its place preview.
+- The map opens to the trip destination's geographic extent (for example, a city or country) and expands to include itinerary coordinates outside that area. If the destination cannot be geocoded, it frames the itinerary points; if there are none, it falls back to an Australia-wide view.
+- Map pins use high-contrast day colours and stop numbers, with clustering at lower zoom levels. The map opens with all itinerary pins visible rather than only the selected day. Existing itinerary entries that have a location name but no saved coordinates are automatically geocoded (up to six per map opening) using the trip destination as context; ambiguous or unresolved entries may still need manual place selection.
+- Connections between itinerary stops request road-driving geometry from the public OSRM demo routing service. Solid terracotta lines indicate a returned road route; dashed terracotta lines indicate a straight-line fallback if the routing service is unavailable or cannot route between points. These are driving routes only, not walking or public-transport routes. The public demo service has no uptime guarantee and is not suitable for high-volume production use. Nearby points are clustered at lower zoom levels. Selecting a map-list row centres the map and opens its place preview.
 
 GOOGLE MAPS IMPORT
 - The Places screen accepts CSV, JSON/GeoJSON and KML files. Extract the relevant file from a Google Takeout ZIP before importing; ZIP archives are not imported directly.
@@ -57,11 +58,11 @@ TESTING PERFORMED
 - Simulated location autocomplete and explicit coordinate selection tests.
 - Google Takeout CSV import test covering notes, source links, embedded coordinates and unresolved places.
 - Simulated MapLibre integration test covering route layers, clustered point source, day-coloured pins and labels.
-- Per-day straight-line distance calculation test.
+- Destination framing and quick-add form syntax checks. Road-routing integration is implemented with a straight-line fallback; live OSRM routing and real-device map rendering have not been verified.
 
 NOT VERIFIED IN THIS ENVIRONMENT
 - Live Geoapify or Photon requests.
-- Live OpenFreeMap tile/style availability or real-device map rendering.
+- Live OpenFreeMap tile/style availability, live OSRM road routing or real-device map rendering.
 - Live Google Sheets synchronisation against your deployed Apps Script URL.
 - Device-specific Android browser/PWA behaviour and actual mobile scrolling.
 
