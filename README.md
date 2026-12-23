@@ -1,4 +1,4 @@
-# Wayfare 1.3.0
+# En Route 1.10.0
 Deploy: upload these files to the same static HTTPS host and folder, so saved data carries over. Apps Script is unchanged.
 
 Services (free, no key, no uptime guarantee):
