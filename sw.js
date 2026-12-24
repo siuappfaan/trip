@@ -1,4 +1,4 @@
-const C='enroute-1.26.0';
+const C='enroute-1.27.0';
 const M='enroute-maps';
 /* map files are kept between app versions so they work offline */
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||!['tiles.openfreemap.org','cdnjs.cloudflare.com','cdn.jsdelivr.net'].includes(u.hostname))return;
